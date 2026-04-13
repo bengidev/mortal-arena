@@ -14,6 +14,10 @@ class GameViewController: UIViewController {
     var renderer: Renderer!
     var mtkView: MTKView!
 
+    override func loadView() {
+        view = MTKView(frame: UIScreen.main.bounds)
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -21,6 +25,8 @@ class GameViewController: UIViewController {
             print("View of Gameview controller is not an MTKView")
             return
         }
+
+        self.mtkView = mtkView
 
         // Select the device to render with.  We choose the default device
         guard let defaultDevice = MTLCreateSystemDefaultDevice() else {
